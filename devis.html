@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Devis / Facture</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Nouveau Devis</h1>
+            <p>Créez et prévisualisez votre document de facturation.</p>
+        </div>
+        <div>
+            <button class="pdf-btn" id="generatePdf">
+                Générer PDF
+            </button>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <section class="form-section">
+
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Informations du Document</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="numero">Numéro de Devis</label>
+                        <input type="text" id="numero" value="DEVIS-2024-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date d'émission</label>
+                        <input type="date" id="date" placeholder="2024-08-04">
+                    </div>
+
+                </div>
+            </div>
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Informations Client</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomClient">
+                            Nom du Client / Entreprise
+                        </label>
+
+                        <input type="text" id="nomClient" placeholder="Ex: Tech Edu Solutions">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresse">
+                            Adresse
+                        </label>
+
+                        <input type="text" id="adresse" placeholder="Ex: 123 Avenue de l'Innovation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input type="email" id="email" placeholder="contact@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">
+                            Téléphone
+                        </label>
+
+                        <input type="tel" id="telephone" placeholder="+33 1 23 45 67 89">
+                    </div>
+
+                </div>
+            </div>
+            <div class="card">
+
+                <div class="card-header line-header">
+
+                    <h2>Lignes de Facturation</h2>
+
+                    <button type="button" class="add-btn" id="addLine">
+                        + Ajouter une ligne
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qté</th>
+                                <th>Prix unitaire HT</th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody id="articlesBody">
+
+                            <tr class="article-row">
+
+                                <td>
+                                    <input type="text" class="description">
+                                </td>
+
+                                <td>
+                                    <input type="number" class="quantity">
+                                </td>
+
+                                <td>
+                                    <input type="number" class="price">
+                                </td>
+
+                                <td>
+                                    <button type="button" class="delete-btn">
+                                        x
+                                    </button>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card totals-card">
+
+                <div class="form-group">
+
+                    <label for="tva">
+                        Taux de TVA
+                    </label>
+
+                    <select id="tva">
+
+                        <option value="0">
+                            0%
+                        </option>
+
+                        <option value="5.5">
+                            5.5%
+                        </option>
+
+                        <option value="10">
+                            10%
+                        </option>
+
+                        <option value="20" selected>
+                            20% (Standard)
+                        </option>
+
+                    </select>
+
+                </div>
+                <div class="totals">
+
+                    <div class="total-line">
+                        <span>Total HT</span>
+                        <strong id="totalHT">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                    <div class="total-line">
+                        <span id="tvaLabel">
+                            TVA (%)
+                        </span>
+
+                        <strong id="totalTVA">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                    <div class="total-line total-ttc">
+                        <span>Total TTC</span>
+
+                        <strong id="totalTTC">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="preview-section">
+
+            <div class="invoice" id="invoicePreview">
+                <div class="invoice-header">
+
+                    <div class="Pro">
+                        <h2>EduSuite Pro</h2>
+                    </div>
+
+                    <div class="invoice-title">
+
+                        <span>DEVIS</span>
+
+                        <strong id="previewNumero">
+                            Numéro de devis
+                        </strong>
+
+                        <small id="previewDate">
+                            La date
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="invoice-client">
+
+                    <h3>FACTURÉ À</h3>
+
+                    <strong id="previewClient">
+                        Nom du Client
+                    </strong>
+
+                    <p id="previewAdresse">
+                        Adresse du client
+                    </p>
+
+                    <p id="previewEmail">
+                        Email
+                    </p>
+
+                    <p id="previewTelephone">
+                        Téléphone
+                    </p>
+
+                </div>
+
+                <div class="invoice-items">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Description</th>
+                                <th>Qté</th>
+                                <th>Prix HT</th>
+                                <th>Total HT</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="previewItems">
+
+                            <tr class="preview-row">
+
+                                <td id="previewDescription">
+                                    Aucun article
+                                </td>
+
+                                <td id="previewQty">0</td>
+
+                                <td id="previewPrixHT">
+                                    0.00 €
+                                </td>
+
+                                <td id="previewTotalHT">
+                                    0.00 €
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="invoice-totals">
+
+                    <div>
+                        <span>Total HT</span>
+                        <strong id="previewprixTotalHT">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>TVA (%)</span>
+                        <strong id="previewTVA">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                    <div class="final-total">
+                        <span>Total TTC</span>
+                        <strong id="previewTTC">
+                            0.00 €
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="invoice-footer">
+
+                    <p>
+                        Ce devis est valable pour une durée de 30 jours
+                        à compter de sa date d'émission.
+                    </p>
+
+                    <p>
+                        Conditions et modalités selon les termes du contrat.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script>
+        const numero = document.querySelector("#numero")
+        const date = document.querySelector("#date")
+        const nomClient = document.querySelector("#nomClient")
+        const adresse = document.querySelector("#adresse")
+        const email = document.querySelector("#email")
+        const telephone = document.querySelector("#telephone")
+        const table = document.querySelector("#articlesBody")
+        const addLinebtn = document.querySelector(".add-btn")
+        const TauxTva = document.querySelector("#tva")
+        const totalHT = document.querySelector("#totalHT")
+        const totalTVA = document.querySelector("#totalTVA")
+        const totalTTC = document.querySelector("#totalTTC")
+        const BtnGeneratePdf = document.querySelector("#generatePdf")
+        const BtnSauvegarderPdf = document.querySelector("#SauvegarderPdf")
+        const previewNumero = document.querySelector("#previewNumero")
+        const previewDate = document.querySelector("#previewDate")
+        const previewClient = document.querySelector("#previewClient")
+        const previewAdresse = document.querySelector("#previewAdresse")
+        const previewEmail = document.querySelector("#previewEmail")
+        const previewTelephone = document.querySelector("#previewTelephone")
+        const previewDescription = document.querySelector("#previewDescription")
+        const previewQty = document.querySelector("#previewQty")
+        const previewPrixHT = document.querySelector("#previewPrixHT")
+        const previewprixTotalHT = document.querySelector("#previewprixTotalHT")
+        const previewTotalHT = document.querySelector("#previewTotalHT")
+        const Tbody = document.querySelector("#previewItems")
+        const previewTVA = document.querySelector("#previewTVA")
+        const previewTTC = document.querySelector("#previewTTC")
+
+        const divInformations = document.querySelector(".Pro")
+        const informations = {
+            nom: "45 Boulevard de l'Éducation",
+            adresse: "75000 Paris, France",
+            telephone: "+33 1 23 45 67 89"
+        }
+       
+       
+        let devisState = {
+            client: {
+                nom: "",
+                email: "",
+                adresse: "",
+                tel: ""
+            },
+            date: "",
+            numero: "",
+            TauxTVA: "",
+            articles: []
+        }
+        nomClient.addEventListener('input', function () {
+            devisState.client.nom = nomClient.value
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        adresse.addEventListener('input', function () {
+            devisState.client.adresse = adresse.value
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        email.addEventListener('input', function () {
+            devisState.client.email = email.value
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        telephone.addEventListener('input', function () {
+            devisState.client.tel = telephone.value
+
+            ajoutPreview()
+            SauvegarderDevis()
+            
+
+        })
+        date.addEventListener('input', function () {
+            devisState.date = date.value
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        numero.addEventListener('input', function () {
+            devisState.numero = numero.value
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        TauxTva.addEventListener('change', function () {
+            devisState.TauxTVA = TauxTva.value
+            devisState.articles = gettable()
+            CalculTotalHtTvaTcc(devisState.articles)
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+        //console.log("devis: ", devisState.articles)
+
+        addLinebtn.addEventListener('click', function () {
+            ajouterligne({
+                description: "",
+                qty: "",
+                prix: ""
+            })
+            devisState.articles = gettable()
+            CalculTotalHtTvaTcc(devisState.articles)
+            ajoutPreview()
+            SauvegarderDevis()
+
+        })
+
+        table.addEventListener('click', function (btn) {
+            if (btn.target.classList.contains("delete-btn")) {
+                const tr = btn.target.closest("tr")
+                const indice = Array.from(table.children).indexOf(tr)
+                tr.remove()
+                devisState.articles = gettable()
+                CalculTotalHtTvaTcc(devisState.articles)
+                ajoutPreview()
+                SauvegarderDevis()
+
+            }
+        })
+
+
+        // console.log(devisState)
+
+       
+
+        function CalculTotalHtTvaTcc(tasks) {
+            let totalht = 0
+
+            tasks.forEach(element => {
+                if (parseInt(element.qty) > 0 && parseFloat(element.prix) > 0) {
+                    totalht += element.prix * element.qty
+                }
+            });
+            const totaltva = totalht * (parseFloat(TauxTva.value) / 100)
+            const totaltcc = totaltva + totalht
+            totalHT.textContent = totalht.toFixed(2) + " DH"
+            totalTVA.textContent = totaltva.toFixed(2) + " DH"
+            totalTTC.textContent = totaltcc.toFixed(2) + " DH"
+        }
+
+        function CalculPreviewTotalHtTvaTcc(tasks) {
+            let totalht = 0
+            tasks.forEach(element => {
+                if (parseInt(element.qty) > 0 && parseFloat(element.prix) > 0) {
+                    totalht += element.prix * element.qty
+                }
+            });
+            const totaltva = totalht * (parseFloat(TauxTva.value) / 100)
+            const totaltcc = totaltva + totalht
+            previewprixTotalHT.textContent = totalht.toFixed(2) + " DH"
+            previewTVA.textContent = totaltva.toFixed(2) + " DH"
+            previewTTC.textContent = totaltcc.toFixed(2) + " DH"
+
+
+        }
+        
+
+        const p1 = document.createElement("p")
+        const p2 = document.createElement("p")
+        const p3 = document.createElement("p")
+
+        function ajoutPreview() {
+            p1.textContent = informations.nom
+            p2.textContent = informations.adresse
+            p3.textContent = informations.telephone
+            divInformations.appendChild(p1)
+            divInformations.appendChild(p2)
+            divInformations.appendChild(p3)
+
+            previewNumero.textContent = devisState.numero
+            previewDate.textContent = devisState.date
+
+            previewClient.textContent = devisState.client.nom
+            previewAdresse.textContent = devisState.client.adresse
+            previewEmail.textContent = devisState.client.email
+            previewTelephone.textContent = devisState.client.tel
+            Tbody.innerHTML = ""
+            devisState.articles.forEach((element, index) => {
+                if (index >= 0) {
+                    previewDescription.textContent = element.description
+                    previewQty.textContent = element.qty
+                    previewPrixHT.textContent = element.prix + " DH"
+                    previewTotalHT.textContent = parseInt(element.qty) * parseFloat(element.prix) + " DH"
+
+                    const tr = document.createElement("tr")
+                    const td1 = document.createElement("td")
+                    const td2 = document.createElement("td")
+                    const td3 = document.createElement("td")
+                    const td4 = document.createElement("td")
+                    const Tbody = document.querySelector("#previewItems")
+                    tr.classList.add("preview-row")
+                    td1.textContent = element.description
+                    td2.textContent = element.qty
+                    td3.textContent = element.prix + " DH"
+                    td4.textContent = parseInt(element.qty) * parseFloat(element.prix) + " DH"
+                    tr.appendChild(td1)
+                    tr.appendChild(td2)
+                    tr.appendChild(td3)
+                    tr.appendChild(td4)
+                    Tbody.appendChild(tr)
+                }
+
+            })
+
+            CalculPreviewTotalHtTvaTcc(devisState.articles)
+        }
+        //ajoutPreview()
+
+        BtnGeneratePdf.addEventListener('click', function () {
+            window.print()
+        })
+
+        function gettable() {
+            const rows = document.querySelectorAll(".article-row")
+            let data = []
+            rows.forEach(tr => {
+                let description = tr.querySelector(".description")
+                let qty = tr.querySelector(".quantity")
+                let prix = tr.querySelector(".price")
+                if (description && qty && prix) {
+                    data.push({
+                        description: description.value,
+                        qty: qty.value,
+                        prix: prix.value
+                    })
+                }
+            })
+
+            return data
+        }
+         function createTable(data) {
+            table.innerHTML = ""
+            if (data.length === 0) {
+                ajouterligne({
+                    description: "",
+                    qty: "",
+                    prix: ""
+                })
+            } else {
+                data.forEach(element => ajouterligne(element))
+            }
+
+        }
+
+
+
+        function SauvegarderDevis() {
+            const Devis = {
+                numeroDevis: numero.value,
+                date: date.value,
+                nom: nomClient.value,
+                adresse: adresse.value,
+                email: email.value,
+                tel: telephone.value,
+                table: gettable(),
+                totalHT: totalHT.textContent,
+                totalTVA: totalTVA.textContent,
+                totalTTC: totalTTC.textContent,
+                TauxTva: TauxTva.value
+            }
+            localStorage.setItem("Devis_Facturation", JSON.stringify(Devis))
+
+
+        }
+        
+
+        function ajouterligne(element) {
+            
+            const tr = document.createElement("tr")
+            const td1 = document.createElement("td")
+            const td2 = document.createElement("td")
+            const td3 = document.createElement("td")
+            const td4 = document.createElement("td")
+            const deletebtn = document.createElement("button")
+            const inputtext = document.createElement("input")
+            const inputNumber = document.createElement("input")
+            const inputNumber2 = document.createElement("input")
+            const articlesBody = document.querySelector("#articlesBody")
+            deletebtn.classList.add("delete-btn")
+            tr.classList.add("article-row")
+            deletebtn.textContent = "x"
+            inputtext.type = "text"
+            inputNumber.type = "number"
+            inputNumber2.type = "number"
+            inputtext.classList.add("description")
+            inputNumber.classList.add("quantity")
+            inputNumber2.classList.add("price")
+            inputtext.value = element.description
+            inputNumber.value = element.qty
+            inputNumber2.value = element.prix
+            td1.appendChild(inputtext)
+            td2.appendChild(inputNumber)
+            td3.appendChild(inputNumber2)
+            td4.appendChild(deletebtn)
+            tr.appendChild(td1)
+            tr.appendChild(td2)
+            tr.appendChild(td3)
+            tr.appendChild(td4)
+            articlesBody.appendChild(tr)
+            
+            inputtext.addEventListener('input', function () {
+                devisState.articles = gettable()
+                CalculTotalHtTvaTcc(devisState.articles)
+                ajoutPreview()
+                SauvegarderDevis()
+            })
+            inputNumber.addEventListener('input', function () {
+                devisState.articles = gettable()
+                CalculTotalHtTvaTcc(devisState.articles)
+                ajoutPreview()
+                SauvegarderDevis()
+            })
+            inputNumber2.addEventListener('input', function () {
+                devisState.articles = gettable()
+                CalculTotalHtTvaTcc(devisState.articles)
+                ajoutPreview()
+                SauvegarderDevis()
+            })
+
+        }
+       
+        function getInformation() {
+            let Sauvegarder = localStorage.getItem("Devis_Facturation")
+            if (Sauvegarder) {
+                let infos = JSON.parse(Sauvegarder)
+                numero.value = infos.numeroDevis
+                date.value = infos.date
+                nomClient.value = infos.nom
+                adresse.value = infos.adresse
+                email.value = infos.email
+                telephone.value = infos.tel
+                devisState.numero = infos.numeroDevis
+                devisState.date = infos.date
+                devisState.client.nom = infos.nom
+                devisState.client.adresse= infos.adresse
+                devisState.client.email= infos.email
+                devisState.client.tel= infos.tel
+                createTable(infos.table)
+                devisState.articles = gettable()
+                TauxTva.value = infos.TauxTva
+                devisState.TauxTVA = infos.TauxTVA
+                totalHT.textContent = infos.totalHT
+                totalTVA.textContent = infos.totalTVA
+                totalTTC.textContent = infos.totalTTC
+                ajoutPreview()
+            }
+            //console.log("les informations:  ",Sauvegarder)
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+            getInformation()
+        })
+
+
+    </script>
+
+</body>
+
+</html>
